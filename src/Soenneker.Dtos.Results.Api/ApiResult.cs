@@ -40,5 +40,9 @@ public sealed class ApiResult<T>
     /// </summary>
     /// <param name="problem">Problem for the failure operation.</param>
     /// <returns>The newly created API Result.</returns>
-    public static ApiResult<T> Failure(ProblemDetailsDto problem) => new() { Problem = problem };
+    public static ApiResult<T> Failure(ProblemDetailsDto problem)
+    {
+        System.ArgumentNullException.ThrowIfNull(problem);
+        return new ApiResult<T> { Problem = problem };
+    }
 }
